@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparador de luz y gas Phonergy</title>
+<meta name="claude:search" content="Comparador de facturas de luz y gas de Phonergy (Ribadeo) para clientes en España. El cliente introduce los datos de su factura (días, potencia, consumo y lo que pagó) y ve solo el precio nuevo que pagaría y cuánto ahorra al año, sin nombres de compañías, con botones para enviar la factura por WhatsApp o email a Phonergy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pu:#173a7a;--pud:#0f2858;--ye:#6cb33f;--cr:#f5f8fc;--cr2:#e8f3df;--ink:#0d1a33;--soft:#4a5a72;--line:#cfdbe8;--pink:#e0304e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--cr);color:var(--ink);font:16px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.circ{background-color:var(--cr);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23dde7f3' stroke-width='3'%3E%3Cpath d='M0 40h70v50h60M150 0v60h50v40M20 240v-70h60v-40M240 150h-60v60h-40'/%3E%3Cg fill='%23dde7f3' stroke='none'%3E%3Ccircle cx='130' cy='90' r='6'/%3E%3Ccircle cx='200' cy='100' r='6'/%3E%3Ccircle cx='80' cy='130' r='6'/%3E%3Ccircle cx='140' cy='210' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+header{border-bottom:6px solid var(--ye);background-color:#fff}
+.brand{display:flex;align-items:center;gap:clamp(14px,3vw,32px);flex-wrap:wrap}
+.brand img{width:clamp(110px,15vw,170px);height:auto;border-radius:18px;background:#fff;border:3px solid var(--pu);flex:none}
+.brand div{flex:1 1 320px}
+h1,h2,.big,.tabs button{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+h1{font-size:clamp(44px,7vw,80px);line-height:.95;margin:0 0 8px;color:var(--pu);font-weight:400}
+h2{font-size:clamp(32px,4vw,42px);line-height:1;margin:0 0 14px;color:var(--pu)}
+h3{font-weight:800;font-size:17px;margin:0 0 6px;color:var(--pu)}
+p{margin:0 0 10px;max-width:68ch}
+.sub{display:inline-block;background:var(--ye);color:#fff;font:800 clamp(14px,1.6vw,16px)/1.6 "Nunito",sans-serif;padding:2px 14px;margin-bottom:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px}
+.lede{color:var(--soft);font-size:17px}
+.tabs{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.tabs button{font-size:24px;min-height:52px;padding:0 30px;border-radius:999px;border:3px solid #111;background:#fff;color:var(--pu);cursor:pointer;line-height:1}
+.tabs button[aria-selected=true]{background:var(--pu);color:#fff}
+main{background:var(--pu);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--cr);color:var(--ink);border:3px solid #111;border-radius:16px;padding:clamp(16px,2.4vw,28px);box-shadow:6px 6px 0 var(--ye)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:800;font-size:15px;color:var(--pu);margin-bottom:8px;padding:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--soft)}
+label span{display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+main summary:focus-visible{outline-color:var(--ye)}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px;cursor:pointer}
+.check input{width:22px;min-height:22px;height:22px;accent-color:var(--pu)}
+.hint{font-size:13px;color:var(--soft);margin-top:6px}
+.paid input{font-size:22px;font-weight:800;border-color:var(--pu)}
+.hero{border-radius:16px;padding:clamp(18px,2.6vw,30px);background:var(--cr2);color:var(--ink);margin-bottom:18px;border:3px solid #111}
+.hero .big{font-size:clamp(52px,8vw,84px);line-height:.95;color:var(--pu)}
+.hero p{margin:8px 0 0;max-width:none}
+.hero.bad{background:var(--cr)}
+.list{display:grid;gap:8px}
+.item{background:var(--pud);border:2px solid #3a5f9f;border-radius:12px}
+.item summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.item summary::-webkit-details-marker{display:none}
+.pos{font-weight:800;color:var(--ye);font-size:16px}
+.name{font-weight:800;line-height:1.25}
+.name small{display:block;font-weight:400;color:#c9d6ea;font-size:13px}
+.cost{text-align:right;font-weight:800;font-size:18px;line-height:1.2}
+.cost small{display:block;font-weight:700;font-size:13px}
+.up{color:#ffb0a0}.down{color:var(--ye)}
+.bar{grid-column:2/4;height:9px;border-radius:5px;background:#0a1c40;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ye);border-radius:5px}
+.item.first{border-color:var(--ye);border-width:3px}
+.item.mine .bar i{background:#ffb0a0}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px;background:#ffb0a0;color:var(--ink)}
+.tag.best{background:var(--ye)}
+.det{padding:0 14px 14px 54px;font-size:14px;color:#dbe4f2}
+.det div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #3a5f9f;padding:4px 0}
+.det div:last-child{border:0;color:#fff;font-weight:800}
+.paidline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border:2px dashed var(--ye);border-radius:12px;margin-bottom:2px;font-weight:800}
+.note{font-size:13px;color:#dbe4f2;margin-top:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cols div{background:#fff;border:2px solid #111;border-radius:14px;padding:16px}
+.cols p{color:var(--soft);font-size:15px;margin:0}
+.scroll{overflow-x:auto;border:2px solid #111;border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:#fff;font-weight:800;background:var(--pu)}
+td input{min-height:38px;padding:4px 8px;font-size:15px;width:100%;min-width:84px}
+td input.txt{min-width:130px}
+.btn{font:inherit;font-weight:800;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #111;background:var(--ye);color:var(--ink);cursor:pointer}
+.btn.alt2{background:#fff}
+.btn.x{min-height:36px;padding:0 12px;background:#fff;color:var(--pink)}
+.bar-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+section.guide{background:var(--cr2);border-top:6px solid var(--ye)}
+footer{background:var(--pud);color:#dbe4f2;font-size:14px;border-top:6px solid var(--ye)}
+footer .brand img{width:64px}
+footer b{color:var(--ye)}
+.cta{background:var(--cr);color:var(--ink);border:3px solid #111;border-radius:16px;padding:clamp(16px,2.4vw,24px);margin-bottom:18px;box-shadow:6px 6px 0 var(--ye)}
+.cta h3{font:700 clamp(28px,3.4vw,36px)/1 "DM Serif Display",Georgia,serif;color:var(--pu);margin:0 0 8px}
+.cta-btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.cta .btn{display:inline-flex;align-items:center;text-decoration:none;font-size:16px}
+.btn.wa{background:#25d366;color:#0b2e17}
+.up-card{background:var(--cr2);color:var(--ink);border:3px solid #111;border-radius:16px;padding:clamp(16px,2.4vw,24px);margin-bottom:18px;box-shadow:6px 6px 0 var(--cr)}
+.up-card h2,.opt2{font-size:clamp(28px,3.4vw,36px);margin:0 0 6px;color:var(--pu)}
+.opt2{color:var(--ye);margin:6px 0 10px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;border:3px dashed var(--pu);border-radius:12px;background:#fff;text-align:center;padding:14px;cursor:pointer;font-weight:800;color:var(--pu)}
+.drop.over{background:var(--cr2)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop small{font-weight:400;color:var(--soft)}
+.up-status{margin:10px 0 0;font-size:15px;max-width:none}
+.up-status ul{margin:6px 0 0;padding-left:20px}
+.up-status .ko{color:#a3122b}
+input.auto{border-color:#2a9d4b;background:#effaf1}
+input.falta{border-color:var(--pink);background:#fff0f2}
+.confianza{background:var(--pud);color:#fff;padding-block:14px;border-bottom:4px solid var(--ye)}
+.confianza ul{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-weight:800;font-size:15px}
+.llamada{margin:4px 0 12px}
+.llamada summary{list-style:none;display:inline-flex;align-items:center;cursor:pointer}
+.llamada summary::-webkit-details-marker{display:none}
+.cta form{background:none;border:0;box-shadow:none;padding:12px 0 0;color:var(--ink)}
+.cta form .row{margin-bottom:10px}
+.cta form .check{font-size:14px;min-height:auto;margin:6px 0 12px;align-items:flex-start}
+.cta form .check a{color:var(--pu);font-weight:800}
+.llam-st{margin:10px 0 0;font-weight:800}
+.llam-st.ko{color:#a3122b}
+.extras{display:grid;gap:10px;margin-bottom:18px}
+.extra{background:var(--pud);border:2px solid var(--ye);border-radius:12px;padding:12px 14px;font-size:15px}
+.extra b{color:var(--ye)}
+.extra p{margin:0;max-width:none}
+.movil{background:var(--pu);color:#fff;border-top:6px solid var(--ye)}
+.movil h2{color:var(--ye)}
+.movil p{color:#e3ebf6}
+footer a{color:var(--ye)}
+.cta-dato{font-size:14px;color:var(--soft);margin:0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+/* ===== Estilo propio Phonergy ===== */
+:root{--sh:0 14px 36px rgba(15,40,88,.12);--r:22px}
+body{font-family:"Nunito",system-ui,sans-serif}
+header.circ{background:var(--pud);background-image:radial-gradient(circle at 88% 20%,rgba(108,179,63,.28) 0 180px,transparent 181px),radial-gradient(circle at 100% 100%,rgba(255,255,255,.06) 0 260px,transparent 261px);border-bottom:0;position:relative;overflow:hidden}
+header .brand{flex-direction:row-reverse}
+header .brand img{border:0;border-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.35);width:clamp(120px,18vw,210px);transform:rotate(3deg)}
+header h1{color:#fff}
+header .lede{color:#c9d6ea;font-size:18px}
+.sub{background:rgba(108,179,63,.18);color:#a8e07e;border:1px solid rgba(168,224,126,.5)}
+.tabs{background:rgba(255,255,255,.1);padding:6px;border-radius:999px;display:inline-flex;gap:4px}
+.tabs button{border:0;background:transparent;color:#fff;font-size:22px;min-height:48px;padding:0 34px}
+.tabs button[aria-selected=true]{background:var(--ye);color:#fff;box-shadow:0 6px 16px rgba(108,179,63,.45)}
+.confianza{background:#fff;color:var(--pu);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(15,40,88,.06)}
+.confianza li{background:var(--cr2);border-radius:999px;padding:6px 16px;font-weight:700}
+main{background:var(--cr);color:var(--ink)}
+main summary:focus-visible{outline-color:var(--pu)}
+.opt2{color:var(--pu)}
+form,.cta,.up-card{border:1px solid var(--line);box-shadow:var(--sh);border-radius:var(--r);background:#fff}
+.up-card{border-top:6px solid var(--ye)}
+form{border-top:6px solid var(--pu)}
+.cta form{border:0;box-shadow:none;background:none;border-radius:0}
+input,select{border:1.5px solid var(--line);border-radius:12px;background:#f8fafd}
+.paid input{border:2px solid var(--ye);background:#fff}
+.drop{border:2px dashed var(--ye);border-radius:16px;background:#f7fbf3;color:var(--pu)}
+.hero{background:var(--pu);color:#fff;border:0;border-radius:var(--r);box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(108,179,63,.25)}
+.hero .big{color:#a8e07e;position:relative}
+.hero p,.hero b{color:#fff;position:relative}
+.hero.bad{background:#fff;color:var(--ink)}
+.hero.bad p,.hero.bad b{color:var(--ink)}.hero.bad .big{color:var(--pu)}
+.extra{background:#fff;color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--ye);border-radius:14px;box-shadow:var(--sh)}
+.extra b{color:var(--pu)}
+.extra a{color:var(--pu)}
+.note{color:var(--soft)}
+.btn{border:0;background:var(--pu);color:#fff;box-shadow:0 6px 14px rgba(15,40,88,.18)}
+.btn.alt2{background:#fff;color:var(--pu);border:1.5px solid var(--pu);box-shadow:none}
+.btn.wa{background:#25d366;color:#06301a}
+.btn.tel{background:var(--ye);color:#fff;text-decoration:none}
+.movil .btn.tel{background:#fff;color:var(--pu);display:inline-flex;align-items:center}
+.cta h3{color:var(--pu)}
+section.guide{background:#fff;border-top:0}
+.cols div{border:1px solid var(--line);border-radius:18px;box-shadow:none;background:var(--cr);border-top:4px solid var(--ye)}
+.movil{background:var(--ye);border-top:0}
+.movil h2{color:#fff}.movil p{color:#f2fbea}
+.movil .btn.wa{background:#fff;color:var(--pu);text-decoration:none;display:inline-flex;align-items:center}
+footer{border-top:6px solid var(--ye)}
+footer .brand img{border-radius:12px;background:#fff}
+</style>
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add("embed")</script>
+<style>
+.embed header,.embed .confianza,.embed .movil,.embed footer{display:none!important}
+.embed body{background:transparent}
+.embed main{background:transparent;padding-top:8px}
+.embed section.guide{background:transparent;padding-bottom:8px}
+</style>
+</head>
+<body>
+<header class="band circ">
+  <div class="wrap brand">
+    <img src="logo.png" alt="Phonergy Smartphone & Energy" width="150" height="150">
+    <div>
+      <span class="sub">Comparador de luz y gas · Phonergy</span>
+      <h1>¿Pagas de más en luz o gas?</h1>
+      <p class="lede">Compara tu factura en un minuto: súbela o copia sus datos y te decimos cuánto pagarías con nuestra mejor oferta y cuánto ahorras al año.</p>
+      <div class="tabs" role="tablist">
+        <button id="tab-luz" role="tab" aria-selected="true" data-k="luz">Luz</button>
+        <button id="tab-gas" role="tab" aria-selected="false" data-k="gas">Gas</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="band confianza"><ul class="wrap">
+  <li>📍 Oficina en Ribadeo, en A Mariña</li>
+  <li>💶 Gratis para ti</li>
+  <li>⚡ Sin cortes de luz ni obras</li>
+  <li>🤝 Nos encargamos de todo el papeleo</li>
+</ul></div>
+
+<main class="band">
+  <div class="wrap grid">
+    <div>
+      <div class="up-card">
+        <h2>Opción 1: sube tu factura</h2>
+        <p>Sube el PDF o una foto de tu factura de luz o de gas y rellenamos los datos por ti. La factura se lee aquí mismo, en tu móvil u ordenador: no se envía a ningún sitio.</p>
+        <label class="drop" id="drop"><input id="up" type="file" accept="application/pdf,image/*">📄 Elegir factura (PDF o foto)<small>o arrástrala aquí</small></label>
+        <div class="up-status" id="up-status" aria-live="polite"></div>
+      </div>
+      <h2 class="opt2">Opción 2: escribe los datos a mano</h2>
+      <form id="f-luz" autocomplete="off">
+        <h2>Tu factura de luz</h2>
+        <fieldset>
+          <legend>Periodo y potencia</legend>
+          <div class="row">
+            <label><span>Días facturados</span><input id="l-dias" type="number" min="1" max="400" value="30" inputmode="numeric"></label>
+            <label><span>Potencia punta P1 (kW)</span><input id="l-p1" type="number" step="0.01" min="0" value="4.6" inputmode="decimal"></label>
+            <label><span>Potencia valle P2 (kW)</span><input id="l-p2" type="number" step="0.01" min="0" value="4.6" inputmode="decimal"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Consumo</legend>
+          <label class="check"><input id="l-per" type="checkbox" checked> Mi factura separa punta, llano y valle</label>
+          <div class="row" id="l-tot-box" hidden>
+            <label><span>Consumo total (kWh)</span><input id="l-kwh" type="number" min="0" value="250" inputmode="decimal"></label>
+          </div>
+          <div class="row" id="l-per-box">
+            <label><span>Punta (kWh)</span><input id="l-kp" type="number" min="0" value="78" inputmode="decimal"></label>
+            <label><span>Llano (kWh)</span><input id="l-kl" type="number" min="0" value="72" inputmode="decimal"></label>
+            <label><span>Valle (kWh)</span><input id="l-kv" type="number" min="0" value="100" inputmode="decimal"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Lo que pagaste</legend>
+          <div class="row">
+            <label class="paid"><span>Total de la factura con IVA (€)</span><input id="l-pag" type="number" step="0.01" min="0" value="78.40" inputmode="decimal"></label>
+          </div>
+        </fieldset>
+        <p class="hint">Los valores de ejemplo son una factura típica de un piso. Cámbialos por los tuyos.</p>
+      </form>
+
+      <form id="f-gas" autocomplete="off" hidden>
+        <h2>Tu factura de gas</h2>
+        <fieldset>
+          <legend>Periodo y tarifa</legend>
+          <div class="row">
+            <label><span>Días facturados</span><input id="g-dias" type="number" min="1" max="400" value="61" inputmode="numeric"></label>
+            <label><span>Peaje de acceso</span><select id="g-rl">
+              <option value="1">RL.1 (hasta 5.000 kWh/año)</option>
+              <option value="2">RL.2 (5.000–15.000 kWh/año)</option>
+              <option value="3">RL.3 (15.000–50.000 kWh/año)</option>
+            </select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Consumo</legend>
+          <div class="row">
+            <label><span>Consumo de gas (kWh)</span><input id="g-kwh" type="number" min="0" value="820" inputmode="decimal"></label>
+          </div>
+          <p class="hint">Usa los kWh, no los m³. La factura trae los dos; si solo ves m³, multiplica por unos 11,5.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Lo que pagaste</legend>
+          <div class="row">
+            <label class="paid"><span>Total de la factura con IVA (€)</span><input id="g-pag" type="number" step="0.01" min="0" value="92.10" inputmode="decimal"></label>
+          </div>
+        </fieldset>
+        <p class="hint">Los valores de ejemplo son una factura bimestral de invierno con calefacción. Cámbialos por los tuyos.</p>
+      </form>
+    </div>
+
+    <div aria-live="polite">
+      <div id="hero" class="hero"></div>
+      <div id="extras" class="extras"></div>
+      <div class="cta" id="cta">
+        <h3>¿Te interesa? Nosotros te hacemos el cambio</h3>
+        <p>Envíanos tu factura y en Phonergy te decimos la compañía y nos encargamos de todo el cambio, sin coste para ti.</p>
+        <div class="cta-btns">
+          <a class="btn wa" id="wa" href="https://wa.me/34604000852" target="_blank" rel="noopener">Enviar factura por WhatsApp</a>
+          <a class="btn" id="mail" href="mailto:gerencia@phonergy.es" target="_blank" rel="noopener">Enviar factura por email</a>
+        </div>
+        <details class="llamada" id="llamada">
+          <summary class="btn alt2">📞 Prefiero que me llaméis</summary>
+          <form id="f-llamada" autocomplete="on" novalidate>
+            <div class="row">
+              <label><span>Tu nombre</span><input id="ll-nombre" name="nombre" required autocomplete="name" maxlength="60"></label>
+              <label><span>Tu teléfono</span><input id="ll-tel" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" maxlength="20"></label>
+            </div>
+            <div class="row">
+              <label><span>¿Cuándo te viene mejor?</span><select id="ll-hora" name="horario"><option>Por la mañana</option><option>Por la tarde</option><option>Me da igual</option></select></label>
+            </div>
+            <label class="check"><input id="ll-ok" type="checkbox" required> <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. Solo usaremos tus datos para llamarte por esta consulta.</span></label>
+            <input type="text" id="ll-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <button class="btn" type="submit" id="ll-btn">Que me llamen</button>
+            <p class="llam-st" id="ll-st" aria-live="polite"></p>
+          </form>
+        </details>
+        <p class="cta-dato">WhatsApp y teléfono: <b>604 000 852</b> · Email: <b>gerencia@phonergy.es</b><br>Adjunta una foto o el PDF de tu factura en el mensaje, o tráela a la oficina: Av. de Asturias 9 Bajo, Local 2, Ribadeo.</p>
+      </div>
+      <p class="note">Estimación con las mejores ofertas actuales del mercado, revisadas cada día, sin descuentos de bienvenida y con impuestos (IVA 21 %, impuesto eléctrico o de hidrocarburos), bono social y alquiler de contador. El precio final te lo confirmamos al ver tu factura.</p>
+    </div>
+  </div>
+</main>
+
+<section class="band guide">
+  <div class="wrap">
+    <h2>Dónde está cada dato en tu factura</h2>
+    <div class="cols">
+      <div><h3>Días y fechas</h3><p>Arriba, en «Periodo de facturación». La luz suele ser mensual; el gas, cada dos meses.</p></div>
+      <div><h3>Potencia contratada</h3><p>En «Datos del contrato». Si solo pone un número (por ejemplo 4,6 kW), úsalo en P1 y P2.</p></div>
+      <div><h3>Consumo en kWh</h3><p>En «Consumo» o en el gráfico de lecturas. Con discriminación horaria verás punta, llano y valle por separado.</p></div>
+      <div><h3>Peaje de gas</h3><p>En los datos del contrato aparece como RL.1, RL.2 o RL.3. La mayoría de pisos están en RL.1.</p></div>
+      <div><h3>Total</h3><p>El «Total a pagar» con IVA. Quita servicios extra (mantenimiento, seguros) si los pagas, porque las ofertas no los incluyen.</p></div>
+      <div><h3>Antes de cambiarte</h3><p>Mira si tu contrato tiene permanencia. Cambiar de compañía es gratis y no cortan el suministro; solo necesitas el CUPS de la factura.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band movil">
+  <div class="wrap">
+    <h2>¿También pagas mucho de fibra y móvil?</h2>
+    <p>En Phonergy somos expertos en móviles y energía: te revisamos la tarifa de internet y móvil y te decimos si puedes pagar menos con la misma velocidad y los mismos gigas. Sin compromiso.</p>
+    <div class="cta-btns"><a class="btn wa" id="wa-movil" href="https://wa.me/34604000852?text=Hola%20Phonergy%2C%20quiero%20que%20me%20revis%C3%A9is%20la%20tarifa%20de%20fibra%20y%20m%C3%B3vil." target="_blank" rel="noopener">Revisar mi fibra y móvil por WhatsApp</a></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap brand">
+    <img src="logo.png" alt="" width="64" height="64">
+    <div>
+      <p>Una herramienta gratuita de <b>Phonergy SL</b> (CIF B42786186) · Av. de Asturias 9 Bajo, Local 2, 27700 Ribadeo (Lugo) · WhatsApp y teléfono 604 000 852 · gerencia@phonergy.es · <a href="privacidad.html">Privacidad</a></p>
+      <p>Cálculo con los impuestos y cargos vigentes en España: IVA 21 %, impuesto especial sobre la electricidad 5,11 %, financiación del bono social, impuesto de hidrocarburos 0,00234 €/kWh. Es una estimación para comparar; la factura real puede variar en céntimos. Esta web no usa cookies.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/*DATOS-INICIO*/
+const FECHA="17/12/2026";
+const LUZ0=[
+  {ep:0.2262,el:0.2262,ev:0.2262,p1:0.0812,p2:0.0042},
+  {ep:0.08999,el:0.08999,ev:0.08999,p1:0.1125,p2:0.1125},
+  {ep:0.1391,el:0.1391,ev:0.1391,p1:0.1085,p2:0.0557},
+  {ep:0.1390,el:0.1390,ev:0.1390,p1:0.1085,p2:0.0833},
+  {ep:0.1444,el:0.1444,ev:0.1444,p1:0.0937,p2:0.0937},
+  {ep:0.1448,el:0.1448,ev:0.1448,p1:0.0767,p2:0.0767},
+  {ep:0.1470,el:0.1470,ev:0.1470,p1:0.0990,p2:0.0990},
+  {ep:0.1480,el:0.1480,ev:0.1480,p1:0.12303,p2:0.06156},
+  {ep:0.218,el:0.145,ev:0.110,p1:0.12303,p2:0.06156},
+  {ep:0.1499,el:0.1499,ev:0.1499,p1:0.09973,p2:0.09973},
+  {ep:0.2099,el:0.2099,ev:0.2099,p1:0.08443,p2:0.00199},
+  {ep:0.1590,el:0.1590,ev:0.1590,p1:0.1200,p2:0.1200},
+  {ep:0.183,el:0.155,ev:0.149,p1:0.11836,p2:0.11836},
+  {ep:0.1599,el:0.1599,ev:0.1599,p1:0.0945,p2:0.0945},
+  {ep:0.1760,el:0.1760,ev:0.1760,p1:0.1082,p2:0.1082}
+];
+const GAS0=[
+  {f1:0.1260,v1:0.05253,f2:0.2688,v2:0.05043,f3:0.6355,v3:0.04699},
+  {f1:0.1704,v1:0.0899,f2:0.2931,v2:0.0878,f3:0,v3:0},
+  {f1:0.1753,v1:0.1010,f2:0.3141,v2:0.0989,f3:0,v3:0},
+  {f1:0.1809,v1:0.0680,f2:0,v2:0,f3:0,v3:0},
+  {f1:0.2115,v1:0.0980,f2:0.4079,v2:0.0920,f3:0,v3:0},
+  {f1:0.2362,v1:0.1091,f2:0,v2:0,f3:0,v3:0}
+];
+/*DATOS-FIN*/
+const $=i=>document.getElementById(i);
+const num=i=>{const v=parseFloat(String($(i).value).replace(",","."));return isFinite(v)&&v>0?v:0};
+const eur=v=>v.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const eur0=v=>Math.round(v).toLocaleString("es-ES")+" €";
+let tab="luz";
+let extraFactura={servicios:[],maxPot:null};   // datos que solo salen al subir la factura
+let ultimo={};                                 // resumen del último cálculo (para el aviso de llamada)
+const cuenta=p=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true})}catch(e){}};
+const PASOS=[2.3,3.45,4.6,5.75,6.93,8.05,9.2,10.35,11.5,13.86];
+const mediana=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor(s.length/2)]:0};
+try{if(localStorage.getItem("cmp-luzgas-tab")==="gas")tab="gas"}catch(e){}
+
+function calcLuz(o){
+  const d=num("l-dias")||30,P1=num("l-p1"),P2=num("l-p2");
+  let kp,kl,kv;
+  if($("l-per").checked){kp=num("l-kp");kl=num("l-kl");kv=num("l-kv")}
+  else{const t=num("l-kwh");kp=t*.31;kl=t*.28;kv=t*.41}
+  const kwh=kp+kl+kv;
+  const pot=(P1*(+o.p1||0)+P2*(+o.p2||0))*d;
+  const ene=kp*(+o.ep||0)+kl*(+o.el||0)+kv*(+o.ev||0);
+  const bono=0.012742*d;
+  const iee=Math.max((pot+ene+bono)*0.0511269632,kwh*0.001);
+  const cont=0.0266*d;
+  const base=pot+ene+bono+iee+cont;
+  return {total:base*1.21,d};
+}
+function calcGas(o){
+  const d=num("g-dias")||60,k=num("g-kwh"),rl=$("g-rl").value;
+  const base=(+o["f"+rl]||0)*d+(+o["v"+rl]||0)*k+0.00234*k+(rl==="1"?0.0207:rl==="2"?0.0295:0.0605)*d;
+  return {total:base*1.21,d};
+}
+
+function render(){
+  const luz=tab==="luz",pre=tab[0],paid=num(pre+"-pag");
+  const res=(luz?LUZ0:GAS0).filter(o=>luz?(+o.ep>0&&+o.p1>0):(+o["v"+$("g-rl").value]>0)).map(luz?calcLuz:calcGas).sort((a,b)=>a.total-b.total);
+  const h=$("hero");
+  let msg=`Hola Phonergy, he usado vuestro comparador de ${tab}.`;
+  if(!res.length||!paid){
+    h.className="hero bad";
+    h.innerHTML=`<div class="big">¿Cuánto pagaste?</div><p>Escribe el total de tu factura con IVA para ver tu precio nuevo y lo que ahorras al año.</p>`;
+  }else{
+    const best=res[0],d=best.d,yr=365/d,diff=paid-best.total;
+    msg+=` En mi última factura pagué ${eur(paid)} (${d} días).`;
+    if(diff>0.5){
+      // Rango aproximado: de ~85 % al 100 % del ahorro calculado, redondeado
+      const s=diff*yr,step=s<100?5:10;
+      let lo=Math.floor(s*0.85/step)*step,hi=Math.round(s/step)*step;
+      if(hi<=lo)hi=lo+step;
+      if(hi-lo>100)lo=hi-100;
+      const pLo=Math.floor(paid-hi/yr),pHi=Math.max(pLo+1,Math.ceil(paid-lo/yr));
+      const ahorro=lo>0?`entre ${lo} y ${hi} €`:`hasta ${hi} €`;
+      h.className="hero";
+      h.innerHTML=`<div>Podrías ahorrar</div><div class="big">${ahorro} al año</div><p>Precio nuevo aproximado: esta factura te saldría <b>entre ${pLo} y ${pHi} €</b> en vez de ${eur(paid)}. Te damos el precio exacto al ver tu factura.</p>`;
+      msg+=` Según el comparador podría ahorrar ${ahorro} al año (esta factura me saldría entre ${pLo} y ${pHi} €).`;
+    }else{
+      h.className="hero bad";
+      h.innerHTML=`<div class="big">Ya pagas buen precio</div><p>Con tus datos no vemos un ahorro claro. Envíanos la factura igualmente y la revisamos sin compromiso.</p>`;
+    }
+  }
+  msg+=` Os envío mi factura para que me hagáis el cambio.`;
+  ultimo={tipo:tab,mensaje:msg};
+  avisos();
+  $("wa").href="https://wa.me/34604000852?text="+encodeURIComponent(msg);
+  $("mail").href="mailto:gerencia@phonergy.es?subject="+encodeURIComponent("Quiero cambiar mi tarifa de "+tab)+"&body="+encodeURIComponent(msg+"\n\n(Adjunto la factura)");
+}
+
+function avisos(){
+  const out=[],cierre=" <b>Llámanos y te lo revisamos gratis.</b>";
+  if(tab==="luz"){
+    const d=num("l-dias")||30,P=Math.max(num("l-p1"),num("l-p2"));
+    const kwh=$("l-per").checked?num("l-kp")+num("l-kl")+num("l-kv"):num("l-kwh");
+    // 1) Potencia demasiado alta
+    if(P>0){
+      const menores=PASOS.filter(x=>x<P-0.01);
+      let nueva=null;
+      if(extraFactura.maxPot>0){nueva=menores.filter(x=>x>=extraFactura.maxPot*1.15).sort((a,b)=>a-b)[0]??null}
+      else if(P>=5.75&&kwh/d<7){nueva=menores[menores.length-1]??null}
+      if(nueva){
+        const pr=mediana(LUZ0.map(o=>(+o.p1||0)+(+o.p2||0)));
+        const ah=Math.round((P-nueva)*pr*365*1.27/5)*5;
+        if(ah>=10)out.push(`⚡ <b>Puede que tengas demasiada potencia.</b> Tienes ${String(P).replace(".",",")} kW; si bajas a ${String(nueva).replace(".",",")} kW ahorrarías unos <b>${ah} € más al año</b>, sin notar nada en casa.`+cierre);
+      }
+    }
+    // 2) Mucho consumo nocturno / fin de semana
+    if($("l-per").checked){
+      const t=num("l-kp")+num("l-kl")+num("l-kv");
+      if(t>0&&num("l-kv")/t>0.45)out.push(`🌙 <b>Gastas mucho por la noche y los fines de semana</b> (${Math.round(num("l-kv")/t*100)} % de tu consumo). Una tarifa con precios por horas te puede salir aún más barata.`+cierre);
+    }
+    // 3) Bono social
+    out.push(`🧓 <b>¿Pensionista, familia numerosa o con pocos ingresos?</b> Puede que tengas derecho al bono social, un descuento importante en la factura de la luz.`+cierre);
+  }else{
+    const d=num("g-dias")||60,anual=num("g-kwh")*365/d,rl=$("g-rl").value;
+    if(anual>0&&anual<=5000&&rl!=="1")out.push(`🔥 <b>Tu peaje de gas podría ser más barato.</b> Por tu consumo (unos ${Math.round(anual/100)*100} kWh al año) te corresponde el RL.1, que tiene un término fijo más bajo que el RL.${rl}.`+cierre);
+  }
+  // 4) Servicios extra vistos en la factura
+  for(const s of extraFactura.servicios.slice(0,3))out.push(`🧾 <b>Tu factura incluye «${s.label}»</b> (${eur(s.eur)}). Muchas veces no hace falta y se puede quitar.`+cierre);
+  $("extras").innerHTML=out.map(x=>`<div class="extra"><p>${x}</p></div>`).join("");
+}
+
+async function pedirLlamada(e){
+  e.preventDefault();
+  const st=$("ll-st"),nombre=$("ll-nombre").value.trim(),tel=$("ll-tel").value.replace(/[^\d+]/g,"");
+  st.className="llam-st";
+  if($("ll-honey").value)return;
+  if(nombre.length<2){st.className="llam-st ko";st.textContent="Escribe tu nombre.";$("ll-nombre").focus();return}
+  if(!/^(\+?34)?[6789]\d{8}$/.test(tel)){st.className="llam-st ko";st.textContent="Escribe un teléfono válido (9 cifras).";$("ll-tel").focus();return}
+  if(!$("ll-ok").checked){st.className="llam-st ko";st.textContent="Tienes que aceptar la política de privacidad.";return}
+  const pre=tab[0],datos={
+    access_key:"202081f4-6313-447f-8e4f-ca12d5d9ccc5",subject:"📞 Llamar a "+nombre+" (comparador "+tab+")",from_name:"Comparador Phonergy",
+    Nombre:nombre,Telefono:tel,Cuando_llamar:$("ll-hora").value,Factura_de:tab,
+    Pago:num(pre+"-pag")?eur(num(pre+"-pag")):"no lo puso",Dias:num(pre+"-dias")||"",
+    Resultado:$("hero").innerText.replace(/\s+/g," ").trim(),
+    Avisos:$("extras").innerText.replace(/\s+/g," ").trim()||"ninguno",
+    Detalle:tab==="luz"?`Potencia ${num("l-p1")}/${num("l-p2")} kW · consumo ${$("l-per").checked?num("l-kp")+"/"+num("l-kl")+"/"+num("l-kv")+" kWh (punta/llano/valle)":num("l-kwh")+" kWh"}`:`Consumo ${num("g-kwh")} kWh · peaje RL.${$("g-rl").value}`
+  };
+  $("ll-btn").disabled=true;st.textContent="Enviando…";
+  try{
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(datos)});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.success===true){st.textContent="✅ ¡Listo, "+nombre+"! Te llamamos lo antes posible.";$("f-llamada").reset();cuenta("llamada-pedida")}
+    else throw new Error(j.message||r.status);
+  }catch(err){
+    console.warn(err);st.className="llam-st ko";
+    st.innerHTML=`No se ha podido enviar. Escríbenos por <a href="https://wa.me/34604000852" target="_blank" rel="noopener">WhatsApp al 604 000 852</a> o a gerencia@phonergy.es.`;
+  }finally{$("ll-btn").disabled=false}
+}
+
+function setTab(k){
+  if(k!==tab)extraFactura={servicios:[],maxPot:null};
+  tab=k;try{localStorage.setItem("cmp-luzgas-tab",k)}catch(e){}
+  for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.k===k);
+  $("f-luz").hidden=k!=="luz";$("f-gas").hidden=k!=="gas";
+  render();
+}
+function per(){const on=$("l-per").checked;$("l-per-box").hidden=!on;$("l-tot-box").hidden=on}
+
+for(const b of document.querySelectorAll(".tabs button"))b.addEventListener("click",()=>setTab(b.dataset.k));
+for(const f of ["f-luz","f-gas"]){$(f).addEventListener("input",()=>{per();render()});$(f).addEventListener("change",()=>{per();render()});$(f).addEventListener("submit",e=>e.preventDefault())}
+
+/* ---- Lectura automática de la factura (todo en el navegador) ---- */
+const NUM="(\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|\\d+(?:[.,]\\d+)?)";
+const pn=s=>{s=String(s).trim();if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return parseFloat(s)};
+const allNums=(txt,re)=>[...txt.matchAll(re)].map(m=>pn(m[1])).filter(v=>isFinite(v));
+const first=(txt,res)=>{for(const re of res){const m=txt.match(re);if(m){const v=pn(m[1]);if(isFinite(v))return v}}return null};
+function fechaDias(txt){
+  const m=txt.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})\s*(?:al|a|hasta|-|–)\s*(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/i);
+  if(!m)return null;
+  const y=v=>+v<100?2000+ +v:+v,a=new Date(y(m[3]),m[2]-1,+m[1]),b=new Date(y(m[6]),m[5]-1,+m[4]);
+  const d=Math.round((b-a)/864e5)+1;return d>0&&d<400?d:null;
+}
+function leer(txtRaw){
+  const txt=txtRaw.replace(/[ \t\u00a0]+/g," ");
+  const gasScore=(txt.match(/gas natural|\bRL\.?\s?[123]\b|hidrocarburos|m3\b|m³|término fijo/gi)||[]).length;
+  const luzScore=(txt.match(/potencia|\bkW\b|punta|valle|llano|electricidad|peaje 2\.0/gi)||[]).length;
+  const tipo=gasScore>luzScore?"gas":"luz";
+  const r={tipo};
+  const tot=allNums(txt,new RegExp("(?:total\\s*(?:a\\s*pagar|factura|de\\s*(?:la\\s*)?factura|importe)|importe\\s*(?:total|a\\s*pagar|factura))[^\\d\\n]{0,40}"+NUM,"gi")).filter(v=>v>1&&v<5000);
+  r.pag=tot.length?Math.max(...tot):first(txt,[new RegExp("total[^\\d\\n]{0,30}"+NUM+"\\s*€","i")]);
+  r.dias=first(txt,[/d[ií]as\s*(?:facturados|de\s*facturaci[oó]n|del\s*periodo)\s*:?\s*(\d{1,3})\b/i,/\b(\d{1,3})\s*d[ií]as\b/i]);
+  if(!(r.dias>0&&r.dias<400))r.dias=fechaDias(txt);
+  if(tipo==="luz"){
+    let p1=first(txt,[new RegExp("(?:P1|punta)[^\\d\\n]{0,20}"+NUM+"\\s*kW\\b(?!h)","i")]),p2=first(txt,[new RegExp("(?:P2|valle)[^\\d\\n]{0,20}"+NUM+"\\s*kW\\b(?!h)","i")]);
+    const pot=first(txt,[new RegExp("potencia[^\\n]{0,60}?"+NUM+"\\s*kW\\b(?!h)","i")]);
+    p1=p1??pot;p2=p2??p1;
+    const fix=v=>v==null?null:(v>100?v/1000:v);r.p1=fix(p1);r.p2=fix(p2);
+    const kw=(lab)=>first(txt,[new RegExp("(?:"+lab+")[^\\d\\n]{0,30}"+NUM+"\\s*kWh","i")]);
+    r.kp=kw("punta|P1");r.kl=kw("llano|P2");r.kv=kw("valle|P3");
+    r.kwh=first(txt,[new RegExp("consumo\\s*(?:total|en\\s*el\\s*periodo|facturado|del\\s*periodo)?[^\\d\\n]{0,30}"+NUM+"\\s*kWh","i"),new RegExp(NUM+"\\s*kWh","i")]);
+    if(r.kp!=null&&r.kl!=null&&r.kv!=null)r.kwh=r.kp+r.kl+r.kv;
+  }else{
+    let k=first(txt,[new RegExp("consumo[^\\n]{0,40}?"+NUM+"\\s*kWh","i")]);
+    if(k==null){const all=allNums(txt,new RegExp(NUM+"\\s*kWh","gi"));if(all.length)k=Math.max(...all)}
+    if(k==null){const m3=first(txt,[new RegExp(NUM+"\\s*(?:m3|m³)","i")]);if(m3!=null)k=Math.round(m3*11.5)}
+    r.gkwh=k;
+    const rl=txt.match(/\bRL\.?\s?([123])\b/i)||txt.match(/tarifa\s*(?:de\s*acceso\s*)?3\.([123])\b/i);
+    r.rl=rl?rl[1]:(k!=null&&r.dias?((k*365/r.dias)<=5000?"1":(k*365/r.dias)<=15000?"2":"3"):null);
+  }
+  // Extras que solo salen de la factura
+  r.servicios=[];
+  for(const m of txt.matchAll(new RegExp("((?:servicio|mantenimiento|seguro|asistencia|pack|protecci[oó]n|urgencias)[^\\n\\d€]{0,45}?)\\s*"+NUM+"\\s*€","gi"))){
+    const label=m[1].replace(/[:.\-–\s]+$/,"").trim(),v=pn(m[2]);
+    if(v>0&&v<200&&!/alquiler|bono social|equipos? de medida/i.test(label)&&!r.servicios.some(s=>s.label.toLowerCase()===label.toLowerCase()))r.servicios.push({label,eur:v});
+  }
+  r.maxPot=first(txt,[new RegExp("(?:max[ií]metro|potencia\\s*m[aá]xima\\s*(?:demandada|registrada|alcanzada)?)\\s*(?:\\(?P\\d\\)?)?[^\\d\\n]{0,30}"+NUM+"\\s*kW\\b(?!h)","i")]);
+  return r;
+}
+async function textoPDF(file,st){
+  const pdfjs=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+  const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;
+  let out="";const pages=Math.min(doc.numPages,4);
+  for(let i=1;i<=pages;i++){
+    const c=await (await doc.getPage(i)).getTextContent();let y=null;
+    for(const it of c.items){const yy=Math.round(it.transform[5]);if(y!==null&&Math.abs(yy-y)>3)out+="\n";else if(y!==null)out+=" ";out+=it.str;y=yy}
+    out+="\n";
+  }
+  if(out.replace(/\s/g,"").length>80)return out;
+  st("El PDF es una imagen escaneada: leyendo el texto, puede tardar un poco…");
+  let txt="";
+  for(let i=1;i<=Math.min(doc.numPages,2);i++){
+    const pg=await doc.getPage(i),vp=pg.getViewport({scale:2.5}),cv=document.createElement("canvas");
+    cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+    txt+=await ocr(cv,st)+"\n";
+  }
+  return txt;
+}
+function cargarTess(){return window.Tesseract?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function ocr(img,st){
+  await cargarTess();
+  const r=await Tesseract.recognize(img,"spa",{logger:m=>{if(m.status==="recognizing text")st("Leyendo la foto… "+Math.round(m.progress*100)+" %")}});
+  return r.data.text;
+}
+function poner(id,v,dec){const e=$(id);e.classList.remove("auto","falta");if(v==null||!(v>0)){e.classList.add("falta");return false}e.value=dec?(+v).toFixed(2):Math.round(v*100)/100;e.classList.add("auto");return true}
+function aplicar(r){
+  const ok=[],ko=[],f=(c,id,lab,v,dec)=>(poner(id,v,dec)?ok:ko).push(lab+(v>0?": "+String(dec?(+v).toFixed(2)+" €":Math.round(v*100)/100).replace(".",","):""));
+  setTab(r.tipo);
+  extraFactura={servicios:r.servicios||[],maxPot:r.maxPot>0?r.maxPot:null};
+  f(0,(r.tipo[0])+"-dias","Días facturados",r.dias);
+  if(r.tipo==="luz"){
+    f(0,"l-p1","Potencia P1 (kW)",r.p1);f(0,"l-p2","Potencia P2 (kW)",r.p2);
+    const per3=r.kp!=null&&r.kl!=null&&r.kv!=null;$("l-per").checked=per3;per();
+    if(per3){f(0,"l-kp","Punta (kWh)",r.kp);f(0,"l-kl","Llano (kWh)",r.kl);f(0,"l-kv","Valle (kWh)",r.kv)}else f(0,"l-kwh","Consumo total (kWh)",r.kwh);
+  }else{
+    f(0,"g-kwh","Consumo de gas (kWh)",r.gkwh);if(r.rl){$("g-rl").value=r.rl;ok.push("Peaje RL."+r.rl)}else ko.push("Peaje (RL.1, RL.2 o RL.3)");
+  }
+  f(0,(r.tipo[0])+"-pag","Total de la factura",r.pag,true);
+  render();
+  return {ok,ko};
+}
+async function subir(file){
+  const box=$("up-status"),st=m=>box.innerHTML="<p>⏳ "+m+"</p>";
+  if(!file)return;
+  if(file.size>15e6){box.innerHTML='<p class="ko">El archivo es muy grande (máx. 15 MB).</p>';return}
+  try{
+    st("Leyendo tu factura…");
+    const pdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name);
+    const txt=pdf?await textoPDF(file,st):await ocr(file,st);
+    cuenta(pdf?"subida-pdf":"subida-foto");
+    const {ok,ko}=aplicar(leer(txt));
+    cuenta(ok.length?"lectura-ok":"lectura-fallo");
+    const tipo=$("f-luz").hidden?"gas":"luz";
+    if(!ok.length){box.innerHTML='<p class="ko">No hemos podido leer los datos de esta factura. Prueba con el PDF que te manda la compañía o con una foto más nítida y de frente, o escríbelos a mano abajo.</p>';return}
+    box.innerHTML=`<p>✅ Factura de <b>${tipo}</b> leída. Revisa que los datos coinciden con tu factura:</p><ul>${ok.map(x=>`<li>${x}</li>`).join("")}</ul>`+(ko.length?`<p class="ko">No hemos encontrado: ${ko.join(", ")}. Escríbelo abajo (está marcado en rojo).</p>`:"");
+    $("hero").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }catch(e){console.error(e);box.innerHTML='<p class="ko">No se ha podido leer el archivo. Comprueba tu conexión e inténtalo de nuevo, o escribe los datos a mano abajo.</p>'}
+}
+$("up").addEventListener("change",e=>{subir(e.target.files[0]);e.target.value=""});
+$("f-llamada").addEventListener("submit",pedirLlamada);
+$("llamada").addEventListener("toggle",()=>{if($("llamada").open){cuenta("llamada-abierta");$("ll-nombre").focus()}});
+for(const [id,ev] of [["wa","whatsapp-factura"],["mail","email-factura"],["wa-movil","whatsapp-fibra-movil"]])$(id).addEventListener("click",()=>cuenta(ev));
+const dz=$("drop");
+for(const ev of ["dragenter","dragover"])dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over")});
+for(const ev of ["dragleave","drop"])dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over")});
+dz.addEventListener("drop",e=>subir(e.dataTransfer.files[0]));
+for(const f of ["f-luz","f-gas"])$(f).addEventListener("input",e=>e.target.classList.remove("auto","falta"));
+
+per();setTab(tab);
+addEventListener("DOMContentLoaded",()=>setTimeout(()=>{per();render()},0));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script>
+{if(document.documentElement.classList.contains("embed")&&parent!==window){
+const send=()=>parent.postMessage({phonergyH:document.documentElement.scrollHeight},"*");
+const ro=new ResizeObserver(send);ro.observe(document.body);addEventListener("load",send);send();}}
+</script>
+</body>
+</html>
